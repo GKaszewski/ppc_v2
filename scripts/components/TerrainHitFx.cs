@@ -31,4 +31,36 @@ public partial class TerrainHitFx : Node
             fx.Emitting = true;
         }
     }
+
+    /// <summary>
+    /// Moves the fx out of its (soon to be freed) parent into <paramref name="newParent"/>, plays it,
+    /// and frees it once all particles are done.
+    /// </summary>
+    public void DetachAndPlay(Node newParent)
+    {
+        if (newParent == null)
+        {
+            TriggerFx();
+            return;
+        }
+
+        var longest = _gpuParticles.Where(fx => fx != null)
+            .Select(fx => fx.Lifetime * (1.0 + fx.Randomness))
+            .DefaultIfEmpty(0.0)
+            .Max();
+
+        Callable.From(() =>
+        {
+            if (!IsInstanceValid(this)) return;
+
+            if (GetParent() != null) Reparent(newParent);
+            else newParent.AddChild(this);
+
+            TriggerFx();
+
+            var timer = new Timer { WaitTime = longest + 0.1, OneShot = true, Autostart = true };
+            timer.Timeout += QueueFree;
+            AddChild(timer);
+        }).CallDeferred();
+    }
 }

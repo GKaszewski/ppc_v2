@@ -1,4 +1,5 @@
 using Godot;
+using Mr.BrickAdventures.Autoloads;
 
 namespace Mr.BrickAdventures.scripts.components;
 
@@ -10,6 +11,8 @@ public partial class ExplosiveComponent : Node2D
     [Export] public Area2D ExplodeArea { get; set; }
     [Export] public PackedScene ExplosionEffect { get; set; }
     [Export] public float TimeToExplode { get; set; } = 9f;
+    /// <summary>Screen shake trauma (0..1) when exploding.</summary>
+    [Export(PropertyHint.Range, "0,1,0.01")] public float ExplosionShake { get; set; }
     
     [Signal] public delegate void OnExplosionEventHandler(Node2D body);
 
@@ -58,6 +61,8 @@ public partial class ExplosiveComponent : Node2D
     private void Explode()
     {
         _timer.Stop();
+
+        if (ExplosionShake > 0f) ScreenShake.Shake(ExplosionShake);
 
         if (ExplosionEffect != null)
         {

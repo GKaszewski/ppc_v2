@@ -44,6 +44,7 @@ DamageTimer = NodePath("../Timer")
 
 [node name="ExplosiveComponent" type="Node2D" parent="." node_paths=PackedStringArray("Damage", "Area", "ExplodeArea")]
 script = ExtResource("3_a2b5x")
+ExplosionShake = 0.7
 Damage = NodePath("../DamageComponent")
 Area = NodePath("../BulletArea")
 ExplodeArea = NodePath("../Explosion area")

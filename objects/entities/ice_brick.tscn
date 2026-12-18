@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://bcmx07k12gcsc"]
+[gd_scene load_steps=13 format=3 uid="uid://bcmx07k12gcsc"]
 
 [ext_resource type="Texture2D" uid="uid://djifxc5x0dyrw" path="res://sprites/ppc_tileset.png" id="1_xusxl"]
 [ext_resource type="Script" uid="uid://cfw8nbrarex0i" path="res://scripts/components/BulletComponent.cs" id="2_xvjl0"]
@@ -9,6 +9,8 @@
 [ext_resource type="Script" uid="uid://c7p06t0eax8am" path="res://scripts/components/StraightMotionComponent.cs" id="6_6nrp8"]
 [ext_resource type="Script" uid="uid://cbexrnnj47f87" path="res://scripts/components/LaunchComponent.cs" id="7_oml3k"]
 [ext_resource type="Script" uid="uid://c7n6ecsobohjn" path="res://scripts/components/ProjectileInitComponent.cs" id="8_22hnt"]
+[ext_resource type="PackedScene" path="res://objects/fxs/brick/ice_brick_impact_fx.tscn" id="juice_impact_fx"]
+[ext_resource type="PackedScene" path="res://objects/fxs/brick/ice_brick_trail_fx.tscn" id="juice_trail_fx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ar0xf"]
 size = Vector2(16, 10)
@@ -26,10 +28,14 @@ hframes = 12
 vframes = 12
 frame = 80
 
-[node name="BulletComponent" type="Node" parent="." node_paths=PackedStringArray("Area", "BulletSprite")]
+[node name="BulletComponent" type="Node" parent="." node_paths=PackedStringArray("Area", "BulletSprite", "LaunchComponent")]
 script = ExtResource("2_xvjl0")
 Area = NodePath("..")
 BulletSprite = NodePath("../Sprite2D")
+ImpactFx = ExtResource("juice_impact_fx")
+LaunchComponent = NodePath("../LaunchComponent")
+TerrainHitShake = 0.3
+BodyHitShake = 0.45
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
 position = Vector2(0, 2.38419e-07)
@@ -62,3 +68,5 @@ Speed = 170.0
 [node name="ProjectileInitComponent" type="Node" parent="." node_paths=PackedStringArray("LaunchComponent")]
 script = ExtResource("8_22hnt")
 LaunchComponent = NodePath("../LaunchComponent")
+
+[node name="TrailFx" parent="." instance=ExtResource("juice_trail_fx")]

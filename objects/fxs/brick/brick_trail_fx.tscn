@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[sub_resource type="Gradient" id="pal"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8)
+colors = PackedColorArray(0.635294, 0.188235, 0, 1, 0.890196, 0.317647, 0, 1, 1, 0.47451, 0.188235, 1, 1, 0.47451, 0.188235, 1, 1, 0.796078, 0.729412, 1)
+
+[sub_resource type="GradientTexture1D" id="pal_tex"]
+gradient = SubResource("pal")
+width = 64
+
+[sub_resource type="Curve" id="shrink"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="shrink_tex"]
+curve = SubResource("shrink")
+
+[sub_resource type="ParticleProcessMaterial" id="trail_mat"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(4, 2, 0)
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 0.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, 90, 0)
+scale_min = 1.0
+scale_max = 1.0
+scale_curve = SubResource("shrink_tex")
+color_initial_ramp = SubResource("pal_tex")
+
+[node name="BrickTrailFx" type="GPUParticles2D"]
+z_index = -1
+amount = 12
+lifetime = 0.35
+fixed_fps = 30
+interpolate = false
+process_material = SubResource("trail_mat")

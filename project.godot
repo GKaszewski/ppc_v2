@@ -56,6 +56,7 @@ LivesStateHandler="*res://scripts/Events/LivesStateHandler.cs"
 SkillCollectHandler="*res://scripts/Events/SkillCollectHandler.cs"
 GameStateStore="*res://Autoloads/GameStateStore.cs"
 GameManager="*res://objects/game_manager.tscn"
+ScreenShake="*res://Autoloads/ScreenShake.cs"
 
 [debug]
 
